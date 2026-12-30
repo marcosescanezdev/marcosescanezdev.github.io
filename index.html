@@ -191,7 +191,7 @@ const PROYECTOS = [
    resumen:'Clasifica un correo en español o inglés y señala qué partes lo hacen sospechoso.',
    problema:'El phishing sigue entrando por el correo, y un simple «sospechoso» no enseña a nadie a reconocerlo.',
    enfoque:'TF-IDF y regresión logística, con un modelo por idioma. Lo comparé con un modelo de lenguaje pequeño, que no lo superó de forma consistente y ocupaba unas 20 veces más. La demo funciona entera en el navegador: el correo no se envía a ningún sitio.',
-   resultado:'F1 del 98,7 % con correos de las mismas fuentes en inglés, del 86,8 % con otra fuente y del 91,1 % en español. Con phishing de una colección no vista detecta el 51,1 %: ese es su límite principal.',
+   resultado:'F1 del 98,7 % con correos de las mismas fuentes en inglés, del 86,8 % con otra fuente y del 91,1 % en español. Con phishing de una colección no vista detecta el 51,1 %: ese es su límite principal. También medí cómo engañarlo: con 100 palabras normales añadidas, la detección en inglés cae del 94,4 % al 44,8 %. Probé una defensa y la descarté, porque subía demasiado las falsas alarmas.',
    pila:'Python, scikit-learn, PyTorch, JavaScript',
    codigo:'https://github.com/marcosescanezdev/detector-phishing',
    demo:'https://marcosescanezdev.github.io/detector-phishing/'},
@@ -260,7 +260,7 @@ $('#filtros').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt
 const dlg=$('#dlg');
 $('#lista').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PROYECTOS[b.dataset.p];
   $('#dlg-img').innerHTML=dib(p.dibujo);
-  $('#ficha').innerHTML=`<h2 id="dlg-t">${esc(p.titulo)}</h2><p>${quees(p.tipo)}${p.ejemplo?'. Proyecto de ejemplo, todavía sin hacer.':''}</p><dl><div><dt>Problema</dt><dd>${esc(p.problema)}</dd></div><div><dt>Enfoque</dt><dd>${esc(p.enfoque)}</dd></div><div><dt>${p.ejemplo?'Qué enseñar al terminarlo':'Resultado'}</dt><dd>${esc(p.resultado)}</dd></div><div><dt>Tecnologías</dt><dd>${esc(p.pila)}</dd></div></dl><div class="fila">${p.demo?`<a class="btn fuerte" href="${esc(p.demo)}">Probar la demo</a>`:''}${p.codigo?`<a class="btn${p.demo?'':' fuerte'}" href="${esc(p.codigo)}">Ver código</a>`:''}<button class="btn" id="cerrar">Cerrar</button></div>`;
+  $('#ficha').innerHTML=`<h2 id="dlg-t">${esc(p.titulo)}</h2><p>${quees(p.tipo)}${p.ejemplo?'. Proyecto de ejemplo, todavía sin hacer.':''}</p><dl><div><dt>Problema</dt><dd>${esc(p.problema)}</dd></div><div><dt>Enfoque</dt><dd>${esc(p.enfoque)}</dd></div><div><dt>${p.ejemplo?'Qué enseñar al terminarlo':'Resultado'}</dt><dd>${esc(p.resultado).replace(/ %/g,'&nbsp;%')}</dd></div><div><dt>Tecnologías</dt><dd>${esc(p.pila)}</dd></div></dl><div class="fila">${p.demo?`<a class="btn fuerte" href="${esc(p.demo)}">Probar la demo</a>`:''}${p.codigo?`<a class="btn${p.demo?'':' fuerte'}" href="${esc(p.codigo)}">Ver código</a>`:''}<button class="btn" id="cerrar">Cerrar</button></div>`;
   dlg.showModal();dlg.scrollTop=0};
 dlg.onclick=e=>{if(e.target==dlg||e.target.id=='cerrar')dlg.close()};
 $('#lnotas').innerHTML=NOTAS.map(([t,r])=>`<li><h3>${esc(t)}</h3><p>${esc(r)}</p></li>`).join('');
