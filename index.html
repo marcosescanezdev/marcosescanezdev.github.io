@@ -108,7 +108,7 @@ dialog::backdrop{background:#000c}dialog .iso{height:clamp(140px,22vw,210px)}
 </style>
 <section class="banda" id="proyectos"><div class="dentro">
   <div class="cab"><h2>Proyectos</h2>
-  <p>Seis proyectos de ejemplo para arrancar. Cada ficha explica el problema, el enfoque y qué enseñar cuando esté hecho; se irán sustituyendo por los reales.</p>
+  <p>El detector de phishing ya está terminado y puedes probarlo. Los otros cinco son ejemplos de lo que quiero construir: los iré sustituyendo por proyectos reales.</p>
   <div id="filtros" role="group" aria-label="Filtrar proyectos"></div></div>
   <ul id="lista" aria-live="polite"></ul>
 </div></section>
@@ -184,14 +184,17 @@ const YO = {
   cv: ''   // enlace a tu CV en PDF; si está vacío no se muestra
 };
 /* tipo: ['ia'], ['seg'] o ['ia','seg'].  dibujo: correo, trafico, web, disco, docs, vision
-   Al publicar uno real: pon ejemplo:false, rellena resultado y enlaza codigo. */
+   Al publicar uno real: pon ejemplo:false, rellena resultado y enlaza codigo.
+   demo es opcional: si no está, no sale el botón «Probar la demo». */
 const PROYECTOS = [
-  {titulo:'Detector de correos de phishing',tipo:['ia','seg'],dibujo:'correo',ejemplo:true,
-   resumen:'Clasifica un correo y señala qué partes lo hacen sospechoso.',
+  {titulo:'Detector de correos de phishing',tipo:['ia','seg'],dibujo:'correo',ejemplo:false,
+   resumen:'Clasifica un correo en español o inglés y señala qué partes lo hacen sospechoso.',
    problema:'El phishing sigue entrando por el correo, y un simple «sospechoso» no enseña a nadie a reconocerlo.',
-   enfoque:'Empezar con TF-IDF y regresión logística, comparar después con un modelo de lenguaje pequeño y resaltar las palabras y enlaces que más pesan.',
-   resultado:'Precisión y exhaustividad de los dos modelos, matriz de confusión y una demo donde pegar un correo.',
-   pila:'Python, scikit-learn, Hugging Face, FastAPI',codigo:''},
+   enfoque:'TF-IDF y regresión logística, con un modelo por idioma. Lo comparé con un modelo de lenguaje pequeño, que no lo superó de forma consistente y ocupaba unas 20 veces más. La demo funciona entera en el navegador: el correo no se envía a ningún sitio.',
+   resultado:'F1 del 98,7 % con correos de las mismas fuentes en inglés, del 86,8 % con otra fuente y del 91,1 % en español. Con phishing de una colección no vista detecta el 51,1 %: ese es su límite principal.',
+   pila:'Python, scikit-learn, PyTorch, JavaScript',
+   codigo:'https://github.com/marcosescanezdev/detector-phishing',
+   demo:'https://marcosescanezdev.github.io/detector-phishing/'},
   {titulo:'Anomalías en tráfico de red',tipo:['ia','seg'],dibujo:'trafico',ejemplo:true,
    resumen:'Aprende cómo es el tráfico normal y avisa cuando algo se sale.',
    problema:'Las reglas fijas solo detectan ataques conocidos.',
@@ -257,7 +260,7 @@ $('#filtros').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt
 const dlg=$('#dlg');
 $('#lista').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PROYECTOS[b.dataset.p];
   $('#dlg-img').innerHTML=dib(p.dibujo);
-  $('#ficha').innerHTML=`<h2 id="dlg-t">${esc(p.titulo)}</h2><p>${quees(p.tipo)}${p.ejemplo?'. Proyecto de ejemplo, todavía sin hacer.':''}</p><dl><div><dt>Problema</dt><dd>${esc(p.problema)}</dd></div><div><dt>Enfoque</dt><dd>${esc(p.enfoque)}</dd></div><div><dt>${p.ejemplo?'Qué enseñar al terminarlo':'Resultado'}</dt><dd>${esc(p.resultado)}</dd></div><div><dt>Tecnologías</dt><dd>${esc(p.pila)}</dd></div></dl><div class="fila">${p.codigo?`<a class="btn fuerte" href="${esc(p.codigo)}">Ver código</a>`:''}<button class="btn" id="cerrar">Cerrar</button></div>`;
+  $('#ficha').innerHTML=`<h2 id="dlg-t">${esc(p.titulo)}</h2><p>${quees(p.tipo)}${p.ejemplo?'. Proyecto de ejemplo, todavía sin hacer.':''}</p><dl><div><dt>Problema</dt><dd>${esc(p.problema)}</dd></div><div><dt>Enfoque</dt><dd>${esc(p.enfoque)}</dd></div><div><dt>${p.ejemplo?'Qué enseñar al terminarlo':'Resultado'}</dt><dd>${esc(p.resultado)}</dd></div><div><dt>Tecnologías</dt><dd>${esc(p.pila)}</dd></div></dl><div class="fila">${p.demo?`<a class="btn fuerte" href="${esc(p.demo)}">Probar la demo</a>`:''}${p.codigo?`<a class="btn${p.demo?'':' fuerte'}" href="${esc(p.codigo)}">Ver código</a>`:''}<button class="btn" id="cerrar">Cerrar</button></div>`;
   dlg.showModal();dlg.scrollTop=0};
 dlg.onclick=e=>{if(e.target==dlg||e.target.id=='cerrar')dlg.close()};
 $('#lnotas').innerHTML=NOTAS.map(([t,r])=>`<li><h3>${esc(t)}</h3><p>${esc(r)}</p></li>`).join('');
